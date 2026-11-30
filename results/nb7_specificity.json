@@ -1,0 +1,82 @@
+{
+  "task_specification": "released_grid_fixed_schedule",
+  "source_commit": "ae9508737780aaa85910c81000a33692452b259a",
+  "rating_positions": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    15,
+    18,
+    21,
+    23,
+    25,
+    28,
+    30,
+    33,
+    35,
+    38,
+    41,
+    44,
+    46,
+    48,
+    51,
+    54,
+    56,
+    58,
+    60,
+    63,
+    66,
+    69,
+    71,
+    74,
+    76,
+    78,
+    81,
+    84,
+    87,
+    90
+  ],
+  "sample_seed": 20261124,
+  "n_participants": 500,
+  "n_intervals": 36,
+  "gamble_probability": 0.5,
+  "reference_range": [
+    40,
+    60
+  ],
+  "rho": 0.6,
+  "beta_CR": 0.02,
+  "beta_EV": 0.01,
+  "beta_RPE": 0.05,
+  "innovation_sd": 3.0,
+  "interactions": {
+    "RPE-specific": {
+      "CR": 0.0,
+      "EV": 0.0,
+      "RPE": 0.001
+    },
+    "Whole-outcome": {
+      "CR": 0.001,
+      "EV": 0.001,
+      "RPE": 0.001
+    }
+  },
+  "measurement": "untransformed_without_clipping",
+  "centring": "observed_mean",
+  "predictors": [
+    "mood_within",
+    "CR",
+    "EV",
+    "RPE",
+    "within_x_RPE",
+    "between_x_RPE",
+    "within_x_EV",
+    "between_x_EV",
+    "within_x_CR",
+    "between_x_CR"
+  ],
+  "contrast": "within_x_RPE - within_x_EV"
+}
