@@ -1,43 +1,65 @@
-# Mood × RPE feasibility work
+# Mood × RPE Moderation
 
-Exploratory feasibility work for an MSc Psychology dissertation (Arden University). The research question is whether prior mood moderates the association between subsequent reward prediction errors (RPEs) and later momentary happiness, within individuals.
+Research and analysis repository for an MSc Psychology dissertation at Arden University.
 
-These notebooks reconstruct and check the Great Brain Experiment (GBE) risky-choice data, look at a slider measurement issue, implement the happiness model from Rutledge et al. (2014), and test a provisional mood × RPE model on synthetic data. No mood × RPE estimate has been made on real data, and the hold-out participants are reserved for the main analysis.
+The study investigates whether prior mood moderates the association between subsequent reward prediction errors (RPEs) and momentary happiness within individuals. The primary analysis uses existing data from the online risky-choice experiments of Wang et al. (2026).
+
+The repository contains data-validation notebooks, computational modelling, simulations evaluating the proposed estimator, and the analysis specification. Earlier work with the Great Brain Experiment (GBE) established the analysis workflow and investigated measurement issues. A possible GBE replication remains conditional.
+
+The primary analysis estimates mood × RPE moderation on the observed happiness-rating scale. Simulations examine estimator recovery and alternative explanations for an observed interaction, including non-linear use of the rating scale. The analysis specification distinguishes the primary estimate from interpretation checks, sensitivity analyses and conditional investigations.
 
 ## Data
 
-The GBE risk task data are available from Dryad (doi:10.5061/dryad.prr4xgxkk) under CC0. The raw data are not included in this repository. Keep the MAT file in a folder of your choice.
+Two publicly available datasets underpin the project:
+
+**Wang et al. (2026)** — The primary analysis uses the two online samples from the authors' released research data. The laboratory and clinical samples are excluded. Data preparation, sample selection and analytical procedures are documented in the analysis specification and accompanying repository notes.
+
+**Great Brain Experiment (GBE)** — Risk-task data are available from [Dryad](https://doi.org/10.5061/dryad.prr4xgxkk) under CC0. These data were used for feasibility investigations and may support a separate replication.
+
+Raw datasets are not included in this repository. Local data paths are configured separately.
 
 ## Setup
 
-Use Python 3.12 or later and install the packages in `requirements.txt`.
+Use Python 3.12 or later and install the dependencies in `requirements.txt`.
 
 1. Copy `config.example.toml` to `config.local.toml` at the repository root.
-2. Set `data_dir` to the folder containing `Rutledge_GBE_risk_data_TOD.mat`. Use an absolute path or a path relative to the config file. The local config is ignored by Git.
-3. Run the notebooks from the `notebooks/` folder. Notebooks 1–5 and the inspection script share the loader in `notebooks/gbe_loader.py`. The script works from any working directory. Notebook 6 uses synthetic data and needs no config.
+2. Set `data_dir` to the folder containing `Rutledge_GBE_risk_data_TOD.mat`. Use an absolute path or a path relative to the configuration file. The local configuration is ignored by Git.
+3. Run the notebooks from `notebooks/`. Notebooks 1–5 use the shared loader in `notebooks/gbe_loader.py`. Notebook 6 uses synthetic data and requires no GBE dataset.
+
+Wang-specific data preparation and analysis instructions are documented separately.
 
 ## Contents
 
-| Notebook / supporting file  | Content                                                                                                    |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `01_understand_gbe`         | Data structure and reward-term reconstruction for example plays                                            |
-| `02_validate_gbe`           | Dataset-wide structural checks, constant ratings and slider starting values                                |
-| `03_gbe_slider_measurement` | Slider starts, response times and ratings that match the start value                                       |
-| `04_gbe_reward_intervals`   | Reward intervals between ratings; matching and reward exposure                                             |
-| `05_gbe_happiness_model`    | Implementation of the Rutledge et al. (2014) happiness model across task versions                          |
-| `06_mood_rpe_simulation`    | Provisional mood × RPE model and recovery checks on synthetic data                                         |
-| `07_wang_model_validity`    | Wang task specification and model-validity simulations (in progress)                                       |
-| `notebooks/estimator.py`    | Shared fitting function extracted from Notebook 6, returning estimates and clustered uncertainty           |
-| `tests/test_estimator.py`   | Verifies estimator equivalence with Notebook 06, including coefficient estimates and clustered uncertainty |
+| Notebook / supporting file  | Content                                                                                            |
+| --------------------------- | -------------------------------------------------------------------------------------------------- |
+| `01_understand_gbe`         | GBE data structure and reconstruction of reward terms                                              |
+| `02_validate_gbe`           | Structural validation, constant ratings and slider starting values                                 |
+| `03_gbe_slider_measurement` | Slider behaviour, response times and possible measurement artefacts                                |
+| `04_gbe_reward_intervals`   | Construction and validation of reward intervals between happiness ratings                          |
+| `05_gbe_happiness_model`    | Implementation of the Rutledge et al. (2014) happiness model                                       |
+| `06_mood_rpe_simulation`    | Development of the mood × RPE estimator and initial recovery simulations                           |
+| `07_wang_model_validity`    | Wang task reconstruction, estimator validation and simulations of alternative generating processes |
+| `notebooks/estimator.py`    | Shared estimation function, including participant-clustered inference                              |
+| `tests/test_estimator.py`   | Tests of estimator equivalence and uncertainty calculations                                        |
+
+The `splits/` directory contains the fixed GBE participant-level development/hold-out split and its generation script (see `splits/README.md`). The `exploration/` directory contains an early inspection script.
+
+### Verification
 
 Run the estimator tests from the repository root:
 
 ```bash
-python -m unittest tests/test_estimator.py
+python -m unittest discover -s tests -p "test_estimator.py"
 ```
 
-`splits/` holds the fixed participant-level development/hold-out split and the script that generated it (see `splits/README.md`). `exploration/` holds an early inspection script.
+## Analysis specification
 
-## Reference
+The Wang analysis follows a dated, version-controlled specification established before fitting the primary empirical model. It defines the study population, estimand, model, reporting rules, interpretation checks and sensitivity analyses.
+
+Subsequent amendments and deviations are documented with their dates and reasons.
+
+## References
 
 Rutledge, R. B., Skandali, N., Dayan, P., & Dolan, R. J. (2014). A computational and neural model of momentary subjective well-being. _Proceedings of the National Academy of Sciences, 111_(33), 12252–12257.
+
+Wang, Z., et al. (2026). Dissociable roles of reward prediction error in the contrasting mood dynamics of depression and anxiety. _eLife, 15_, RP110631.
