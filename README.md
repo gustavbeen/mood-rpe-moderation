@@ -1,5 +1,7 @@
 # Mood × RPE Moderation
 
+**Study title:** Does Prior Mood Moderate the Association Between Reward Prediction Errors and Momentary Happiness? A Within-Person Secondary Analysis
+
 Research and analysis repository for an MSc Psychology dissertation at Arden University.
 
 The study investigates whether prior mood moderates the association between subsequent reward prediction errors (RPEs) and momentary happiness within individuals. The primary analysis uses existing data from the online risky-choice experiments of Wang et al. (2026).
