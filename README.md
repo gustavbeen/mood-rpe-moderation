@@ -2,6 +2,8 @@
 
 **Study title:** Does Prior Mood Moderate the Association Between Reward Prediction Errors and Momentary Happiness? A Within-Person Secondary Analysis
 
+**Preregistration:** [OSF, doi:10.17605/OSF.IO/72Z5C](https://doi.org/10.17605/OSF.IO/72Z5C). The analysis specification is fixed as git tag `spec-v1.0` ([PDF](docs/analysis_specification_v1.0.pdf)).
+
 Research and analysis repository for an MSc Psychology dissertation at Arden University.
 
 The study investigates whether prior mood moderates the association between subsequent reward prediction errors (RPEs) and momentary happiness within individuals. The primary analysis uses existing data from the online risky-choice experiments of Wang et al. (2026).
