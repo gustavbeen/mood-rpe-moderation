@@ -22,6 +22,12 @@ Two publicly available datasets underpin the project:
 
 Raw datasets are not included in this repository. Local data paths are configured separately.
 
+## Ethics
+
+The study received ethical approval through the Arden Research Management System (ARMS) on 1 December 2026, with project reference P21832, and was approved as low risk.
+
+The study is a secondary analysis of publicly available data, and no new data are collected. As stated in the application, the clinical sample of Wang et al. (2026) is excluded from the analysis.
+
 ## Setup
 
 Use Python 3.12 or later and install the dependencies in `requirements.txt`.
