@@ -5,7 +5,7 @@ import sys
 import numpy as np
 
 # use the same loader as the notebooks
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "notebooks"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from gbe_loader import load_gbe
 
 participants = load_gbe()

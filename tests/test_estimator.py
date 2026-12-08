@@ -11,8 +11,8 @@ import statsmodels.api as sm
 from scipy.stats import t
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "notebooks"))
-from estimator import fit_intervals
+sys.path.insert(0, str(ROOT))
+from moodrpe.estimator import fit_intervals
 
 PREDICTORS = [
     "mood_within", "CR", "EV", "RPE", "within_x_RPE", "between_x_RPE",
@@ -21,7 +21,7 @@ PREDICTORS = [
 
 def nb6_functions():
     # Read only function definitions: never execute notebook batches or load data.
-    notebook = json.loads((ROOT / "notebooks/06_mood_rpe_simulation.ipynb").read_text())
+    notebook = json.loads((ROOT / "feasibility/06_mood_rpe_simulation.ipynb").read_text())
     wanted = {"generate_reward_intervals", "simulate_play", "simulate_dataset",
               "fit_simulated_with_intervals"}
     namespace = {"np": np, "pd": pd, "sm": sm, "t": t,

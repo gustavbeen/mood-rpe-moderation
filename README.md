@@ -34,13 +34,25 @@ Use Python 3.12 or later and install the dependencies in `requirements.txt`.
 
 1. Copy `config.example.toml` to `config.local.toml` at the repository root.
 2. Set `data_dir` to the folder containing `Rutledge_GBE_risk_data_TOD.mat`. Use an absolute path or a path relative to the configuration file. The local configuration is ignored by Git.
-3. Run the notebooks from `notebooks/`. Notebooks 1–5 use the shared loader in `notebooks/gbe_loader.py`. Notebook 6 uses synthetic data and requires no GBE dataset.
+3. Run notebooks 1–6 from `feasibility/` and notebook 7 from `simulation/`. Notebooks 1–5 use the GBE loader in `feasibility/gbe_loader.py`. Notebooks 6 and 7 use synthetic data and require no GBE dataset.
 
 Wang-specific data preparation and analysis instructions are documented separately.
 
 ## Contents
 
-| Notebook / supporting file  | Content                                                                                            |
+The repository is organised around the shared estimator, which is used by the simulations and the empirical analysis.
+
+| Folder         | Content                                                                                 |
+| -------------- | --------------------------------------------------------------------------------------- |
+| `feasibility/` | GBE feasibility notebooks 1–6, the GBE loader and an early inspection script            |
+| `simulation/`  | Notebook 7 and its saved simulation results in `simulation/results/`                    |
+| `analysis/`    | Primary analysis of the Wang et al. (2026) data                                         |
+| `moodrpe/`     | Shared code, including the estimator in `moodrpe/estimator.py`                          |
+| `tests/`       | Tests of estimator equivalence and uncertainty calculations                             |
+| `splits/`      | Fixed GBE participant-level development/hold-out split and its generation script        |
+| `docs/`        | Analysis specification                                                                  |
+
+| Notebook                    | Content                                                                                            |
 | --------------------------- | -------------------------------------------------------------------------------------------------- |
 | `01_understand_gbe`         | GBE data structure and reconstruction of reward terms                                              |
 | `02_validate_gbe`           | Structural validation, constant ratings and slider starting values                                 |
@@ -49,10 +61,21 @@ Wang-specific data preparation and analysis instructions are documented separate
 | `05_gbe_happiness_model`    | Implementation of the Rutledge et al. (2014) happiness model                                       |
 | `06_mood_rpe_simulation`    | Development of the mood × RPE estimator and initial recovery simulations                           |
 | `07_wang_model_validity`    | Wang task reconstruction, estimator validation and simulations of alternative generating processes |
-| `notebooks/estimator.py`    | Shared estimation function, including participant-clustered inference                              |
-| `tests/test_estimator.py`   | Tests of estimator equivalence and uncertainty calculations                                        |
 
-The `splits/` directory contains the fixed GBE participant-level development/hold-out split and its generation script (see `splits/README.md`). The `exploration/` directory contains an early inspection script.
+See `splits/README.md` for details of the GBE split.
+
+### Paths cited in the analysis specification
+
+The analysis specification and the OSF preregistration refer to the repository as it stood at tag `spec-v1.0`. The folders were reorganised afterwards without changing the estimator, the notebooks' analyses or the saved results.
+
+| Path at `spec-v1.0`                       | Current path                                |
+| ----------------------------------------- | ------------------------------------------- |
+| `notebooks/estimator.py`                  | `moodrpe/estimator.py`                      |
+| `notebooks/01_…` to `notebooks/06_…`      | `feasibility/01_…` to `feasibility/06_…`    |
+| `notebooks/gbe_loader.py`                 | `feasibility/gbe_loader.py`                 |
+| `notebooks/07_wang_model_validity.ipynb`  | `simulation/07_wang_model_validity.ipynb`   |
+| `results/`                                | `simulation/results/`                       |
+| `exploration/01_inspect_gbe.py`           | `feasibility/exploration/01_inspect_gbe.py` |
 
 ### Verification
 
