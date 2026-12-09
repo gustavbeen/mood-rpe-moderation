@@ -1,6 +1,7 @@
 # Python 3.12 or later
 numpy>=2.2
 scipy
+openpyxl
 pandas
 matplotlib
 statsmodels

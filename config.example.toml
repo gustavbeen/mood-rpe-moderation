@@ -1,3 +1,8 @@
 # Folder containing Rutledge_GBE_risk_data_TOD.mat.
 # Relative paths are resolved from this config file.
 data_dir = "/path/to/gbe-data"
+
+# Wang et al. (2026): folder holding health_data.mat and the provenance files,
+# and the folder for derived files. Keep both outside the repository.
+wang_raw_dir = "/path/to/data/raw/wang"
+wang_processed_dir = "/path/to/data/processed/wang"
