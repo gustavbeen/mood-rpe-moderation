@@ -61,6 +61,8 @@ The repository is organised around the shared estimator, which is used by the si
 | `05_gbe_happiness_model`    | Implementation of the Rutledge et al. (2014) happiness model                                       |
 | `06_mood_rpe_simulation`    | Development of the mood × RPE estimator and initial recovery simulations                           |
 | `07_wang_model_validity`    | Wang task reconstruction, estimator validation and simulations of alternative generating processes |
+| [08_wang_analysis](analysis/08_wang_analysis.ipynb) | Wang data preparation, empirical gambling trigger and primary happiness analysis |
+| [09_wang_gambling_simulation](analysis/09_wang_gambling_simulation.ipynb) | Conditional simulation of distortion from mood-dependent gambling and variation in RPE slopes |
 
 See `splits/README.md` for details of the GBE split.
 

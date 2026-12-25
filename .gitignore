@@ -12,3 +12,6 @@ __pycache__/
 
 # Machine-specific data location
 /config.local.toml
+
+# Local NB09 simulation checkpoints
+/analysis/results/nb09_cache/
